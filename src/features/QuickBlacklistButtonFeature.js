@@ -75,7 +75,10 @@ class QuickBlacklistButtonFeature extends DOMFeature {
   _injectButtons() {
     const cards = this.query(
       'ytd-rich-item-renderer, ytd-video-renderer, ytd-compact-video-renderer, ' +
-      'ytd-grid-video-renderer, ytm-rich-item-renderer, ytm-video-with-context-renderer'
+      'ytd-grid-video-renderer, ytm-rich-item-renderer, ytm-video-with-context-renderer, ' +
+      // Watch-page "Up next" column: YouTube replaced ytd-compact-video-renderer
+      // with bare yt-lockup-view-model cards there (2025+).
+      'ytd-watch-next-secondary-results-renderer yt-lockup-view-model'
     );
     cards.forEach(card => this._injectButton(card));
   }
@@ -135,6 +138,15 @@ class QuickBlacklistButtonFeature extends DOMFeature {
       '.ytContentMetadataViewModelMetadataRow a[href*="/channel/"]'
     );
     if (newLayout) return newLayout;
+
+    // 1b. Watch-page "Up next" lockups: the channel is plain text in the first
+    //     metadata row, with no /@ link to find.
+    if (card.matches('yt-lockup-view-model')) {
+      const plain = card.querySelector(
+        '.ytContentMetadataViewModelMetadataRow .ytContentMetadataViewModelMetadataText'
+      );
+      if (plain && plain.textContent.trim()) return plain;
+    }
 
     // 2. Search results: visible channel is in #channel-info .long-byline.
     //    The one in ytd-video-meta-block #byline-container has hidden="" — skip it.

@@ -47,6 +47,8 @@ class HideBlacklistedWordsFeature extends FilterFeature {
       'ytd-compact-video-renderer',
       'ytd-grid-video-renderer',
       'ytd-playlist-video-renderer',
+      // Watch-page "Up next" column (2025+ lockup layout)
+      'ytd-watch-next-secondary-results-renderer yt-lockup-view-model',
       // Mobile / Tablet
       'ytm-rich-item-renderer',
       'ytm-video-with-context-renderer',
