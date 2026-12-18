@@ -1,5 +1,15 @@
 # Changelog
 
+## [2.5.9] - 2026-12-18
+
+### Fixed
+- **Keyword filter, channel blacklist and the quick-block button did nothing in the watch page's "Up next" column.** YouTube replaced the old `ytd-compact-video-renderer` cards there with bare `yt-lockup-view-model` cards, which none of the three features looked for - so a blacklisted channel or keyword hidden on Home and in Search still showed up next to the video you were watching (masked for anyone who also had Hide Suggestions on, since that removes the whole column). The channel name in those cards is plain text with no `/@` link, so channel detection now falls back to it.
+
+### Verified against current YouTube (2026-12-18)
+Home, Search, Watch and Shorts pages checked against the live desktop layout: Hide Shorts (feed, search grid shelves, sidebar lockups, guide entry, `/shorts` player), Hide Suggestions, Hide Comments, Hide Sidebar (keeping History), Autoplay overlay/toggle, Minimalist Home (logo, search box) and the keyword/channel filters on Home and Search all still find their elements. The "Up next" gap above was the only break.
+
+---
+
 ## [2.5.8] - 2026-08-25
 
 ### Added
